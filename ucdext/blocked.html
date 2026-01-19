@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Blocked</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .container {
+      max-width: 600px;
+      background: rgba(0, 0, 0, 0.3);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    
+    .domain {
+      font-weight: bold;
+      font-size: 1.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 50px;
+      display: inline-block;
+      margin: 20px 0;
+    }
+    
+    .schedule-info {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+      transition: background 0.3s;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🚫</div>
+    <h1>Website Blocked</h1>
+    <p>This website has been blocked according to your schedule settings.</p>
+    
+    <div class="domain" id="blocked-domain">example.com</div>
+    
+    <div class="schedule-info">
+      <p id="schedule-message">This website is blocked during scheduled hours.</p>
+      <p id="blocked-by-message">Blocked by pattern: <strong id="blocked-by">-</strong></p>
+      <p id="schedule-details">Schedule: -</p>
+    </div>
+    
+    <p>You can modify or remove this block in the extension settings.</p>
+    
+    <a href="#" class="btn" id="settings-link">Extension Settings</a>
+    
+    <div class="footer">
+      <p>Website Tracker & Blocker Extension</p>
+    </div>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get the blocked domain from URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const domain = urlParams.get('domain') || 'this website';
+      const blockedDomain = urlParams.get('blockedDomain') || domain;
+      
+      // Display domain
+      document.getElementById('blocked-domain').textContent = domain;
+      document.getElementById('blocked-by').textContent = blockedDomain;
+      
+      // Set up settings link
+      document.getElementById('settings-link').addEventListener('click', function(e) {
+        e.preventDefault();
+        // In a real extension, this would open the extension settings
+        alert('In a real extension, this would open the settings page. Please open the extension popup to manage blocked sites.');
+      });
+      
+      // In a real implementation, you could fetch schedule details from storage
+      // For now, we'll just show a generic message
+      document.getElementById('schedule-details').textContent = 'Schedule: Custom schedule set in extension';
+    });
+  </script>
+</body>
+</html>
